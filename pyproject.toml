@@ -5,8 +5,8 @@ description = "A Pythonic interface to interact with the VIT-AP VTOP student por
 authors = ["Udhay Adithya udhayxd@gamil.com"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/Udhay-Adithya/vitap-vtop-client"
-repository = "https://github.com/Udhay-Adithya/vitap-vtop-client"
+homepage = "https://github.com/Mantavya2109/vitap-vtop-client"
+repository = "https://github.com/Mantavya2109/vitap-vtop-client"
 keywords = ["VIT-AP", "VTOP", "student portal", "API", "Python"]
 packages = [{ include = "vitap_vtop_client" }]
 
