@@ -35,7 +35,7 @@ async def fetch_csrf_token(client: httpx.AsyncClient, max_retries: int = 3) -> s
                 if attempt < max_retries - 1:
                     print("Retrying fetch_csrf_token...")
                     await asyncio.sleep(1) # Small delay before retry
-                else:\
+                else:
                     raise VtopCsrfError(
                         f"Initial CSRF token not found in response after {attempt + 1} attempts.",
                         status_code=response.status_code
@@ -44,11 +44,15 @@ async def fetch_csrf_token(client: httpx.AsyncClient, max_retries: int = 3) -> s
         except httpx.RequestError as e:
             print("RequestError type:", type(e))
             print("RequestError details:", repr(e))
-            raise VtopConnectionError(
-                f"Failed to fetch csrf page after {attempt + 1} attempts.",
-                original_exception=e,
-                status_code=502
-            )
+            if attempt < max_retries - 1:
+                print(f"Connection error during CSRF fetch. Retrying... ({attempt + 1}/{max_retries})")
+                await asyncio.sleep(1)
+            else:
+                raise VtopConnectionError(
+                    f"Failed to fetch csrf page after {attempt + 1} attempts.",
+                    original_exception=e,
+                    status_code=502
+                )
         except VtopCsrfError as e:
             raise e
         
